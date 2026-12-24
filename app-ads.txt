@@ -1,0 +1,1 @@
+# Add the authorized seller records supplied by each ad network used by your apps and games.
