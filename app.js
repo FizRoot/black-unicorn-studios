@@ -1,48 +1,10 @@
-/*
-  YOUR EDITABLE CONTENT
-  Update the contact address and the projects array below when you're ready.
-  For each released app, add its real store URLs. Remove the sample projects if
-  you prefer an empty lineup. Keep the Privacy Policy in sync with each app's
-  actual data collection, SDKs, and audience.
-*/
-const studioEmail = "contact@example.com"; // Replace with your support/contact email.
+const studioEmail = "blackunicornstudios01@gmail.com";
 
-const projects = [
-  {
-    title: "Pocket-sized adventures",
-    description: "Playful worlds and memorable moments, made for touch.",
-    type: "MOBILE GAME",
-    symbol: "✳",
-    accent: "#c5f36b",
-    status: "WHAT WE MAKE",
-    playStore: "", // Paste the full Google Play URL when available.
-    appStore: ""   // Paste the full Apple App Store URL when available.
-  },
-  {
-    title: "Useful by design",
-    description: "Thoughtful mobile apps for the little things in everyday life.",
-    type: "MOBILE APP",
-    symbol: "↗",
-    accent: "#ff855b",
-    status: "WHAT WE MAKE",
-    playStore: "",
-    appStore: ""
-  },
-  {
-    title: "Curiosity, always",
-    description: "New ideas and experiments start here. There’s always more to come.",
-    type: "UP NEXT",
-    symbol: "✦",
-    accent: "#a78aff",
-    status: "UP NEXT",
-    playStore: "",
-    appStore: ""
-  }
-];
+const projects = [];
 
 const releaseGrid = document.querySelector("#release-grid");
 if (releaseGrid) {
-  releaseGrid.innerHTML = projects.map((project) => {
+  releaseGrid.innerHTML = projects.length ? projects.map((project) => {
     const links = [
       project.playStore ? `<a class="store-link" href="${escapeAttribute(project.playStore)}" target="_blank" rel="noopener noreferrer">Google Play ↗</a>` : "",
       project.appStore ? `<a class="store-link" href="${escapeAttribute(project.appStore)}" target="_blank" rel="noopener noreferrer">App Store ↗</a>` : ""
@@ -53,7 +15,7 @@ if (releaseGrid) {
       <div><h3>${escapeHTML(project.title)}</h3><p>${escapeHTML(project.description)}</p></div>
       <div class="card-bottom"><span class="card-kind">BLACK UNICORN STUDIOS</span><div class="card-links">${links}</div></div>
     </article>`;
-  }).join("");
+  }).join("") : `<div class="release-empty"><span class="empty-orbit" aria-hidden="true">✳</span><div><span class="card-status">THE LINEUP</span><h3>New worlds, coming soon.</h3><p>Studio releases will appear here when they’re ready.</p></div></div>`;
 }
 
 const emailLink = document.querySelector("#contact-email");
